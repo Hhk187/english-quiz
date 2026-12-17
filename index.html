@@ -113,6 +113,7 @@
 <body>
 <div id="app"></div>
 <script src="quiz-data.js"></script>
+<script src="quiz-data-2.js"></script>
 <script>
 (function(){
   "use strict";
@@ -157,10 +158,14 @@
     return a;
   }
   function cap(s){ return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
+  function prettyQ(s){
+    return cap(s).replace(/\b(mr|mrs)\b/g, function(x){ return x === "mr" ? "Mr" : "Mrs"; })
+      .replace(/\b(london|paris|sarah|tom|lucy|john|peter|jack|tommy|greek)\b/g, function(x){ return cap(x); }) + "?";
+  }
   function korr(it, deck){
     if(deck.kind === "mc") return it.opts[it.a];
     if(deck.kind === "fill") return it.blanks.map(function(b){ return b[0]; }).join("  ·  ");
-    return cap(it.a[0]).replace(/\bmr\b/g, "Mr").replace(/\bmrs\b/g, "Mrs") + "?";
+    return prettyQ(it.a[0]);
   }
 
   // ---------- HOME ----------
@@ -370,7 +375,7 @@
       var inp2 = document.querySelector("#prompt .blk");
       ok = !giveUp && has(it.a, inp2.value);
       inp2.classList.add(ok ? "ok" : "bad");
-      if(!ok && giveUp) inp2.value = cap(it.a[0]).replace(/\bmr\b/g, "Mr").replace(/\bmrs\b/g, "Mrs") + "?";
+      if(!ok && giveUp) inp2.value = prettyQ(it.a[0]);
       inp2.disabled = true;
     }
 
